@@ -21,13 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download HUHU original page
-        run: |
-          mkdir -p _site
-          curl --fail --location --retry 3 \
-            https://huhu-global-ramyun-picnic.kimnahyun.chatgpt.site/ \
-            --output _site/index.html
-          touch _site/.nojekyll
+      - name: Checkout
+        uses: actions/checkout@v6
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -35,7 +30,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: .
 
       - name: Deploy to GitHub Pages
         id: deployment
