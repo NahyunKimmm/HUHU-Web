@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HUHU</title>
+  <style>html,body{margin:0;background:#fffaf2}body{min-height:100vh}</style>
+</head>
+<body>
+<script>
+(async () => {
+  const files = Array.from({ length: 7 }, (_, i) => `./chunks/part-${i}.txt`);
+  const responses = await Promise.all(files.map((file) => fetch(file)));
+  const failed = responses.find((response) => !response.ok);
+  if (failed) throw new Error(`Failed to load source: ${failed.status}`);
+  const html = (await Promise.all(responses.map((response) => response.text()))).join("");
+  document.open();
+  document.write(html);
+  document.close();
+})().catch((error) => {
+  document.body.innerHTML = '<p style="font:16px sans-serif;padding:24px">HUHU 페이지를 불러오지 못했습니다.</p>';
+  console.error(error);
+});
+</script>
+</body>
+</html>
